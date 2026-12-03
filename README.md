@@ -20,7 +20,6 @@ Full-stack developer in Jakarta. I build ERP systems, online stores and AI tools
   <img src="./profile/top-langs.svg" alt="Top languages for hanvee, from public repositories" />
 </p>
 
-Top languages are measured from public repositories only, not skill. Most of my day-to-day work lives in private product repos.
 
 ## Contact
 
