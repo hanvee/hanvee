@@ -1,0 +1,62 @@
+# Generates static SVGs for the profile README.
+# Put this file in the hanvee/hanvee repo at:
+#   .github/workflows/update-profile-cards.yml
+#
+# Setup (once):
+# 1. Repo Settings → Actions → General → Workflow permissions → Read and write.
+# 2. Create a classic PAT with scopes `repo` and `read:user`.
+#    Add it as the repository secret GH_STATS_TOKEN.
+#    GITHUB_TOKEN alone cannot count private commits.
+# 3. Run the workflow manually once from the Actions tab.
+#
+# The README should embed:
+#   ![GitHub stats](./profile/stats.svg)
+#   ![Top languages](./profile/top-langs.svg)
+
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # 00:00 WIB (UTC+7) the next calendar day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-profile-cards.yml"
+      - "README.md"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          # hide_rank: the public rank is pulled down by 0 stars and is not useful here
+          # count_private: include private commits visible to GH_STATS_TOKEN
+          options: username=hanvee&show_icons=true&hide_rank=true&count_private=true&hide_border=true&title_color=0F766E&icon_color=0F766E&text_color=334155&bg_color=00000000
+          path: profile/stats.svg
+          token: ${{ secrets.GH_STATS_TOKEN }}
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=hanvee&layout=compact&langs_count=6&hide_border=true&title_color=0F766E&text_color=334155&bg_color=00000000
+          path: profile/top-langs.svg
+          token: ${{ secrets.GH_STATS_TOKEN }}
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p profile
+          git add profile/*.svg
+          git commit -m "Update profile cards" || exit 0
+          git push
