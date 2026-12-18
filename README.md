@@ -16,8 +16,16 @@ Full-stack developer in Jakarta. I build ERP systems, online stores and AI tools
 
 <!-- Generated daily by .github/workflows/update-profile-cards.yml. Hide rank; count private commits with GH_STATS_TOKEN. -->
 <p>
-  <img src="./profile/stats.svg" alt="GitHub stats for hanvee" />
-  <img src="./profile/top-langs.svg" alt="Top languages for hanvee, from public repositories" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/stats-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/stats-light.svg">
+    <img src="./profile/stats-light.svg" alt="GitHub stats for hanvee" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/top-langs-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./profile/top-langs-light.svg">
+    <img src="./profile/top-langs-light.svg" alt="Top languages for hanvee, from public repositories" />
+  </picture>
 </p>
 
 
