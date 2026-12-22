@@ -10,10 +10,6 @@
   <a href="mailto:farhanram71@gmail.com"><b>Email</b></a>
 </p>
 
-<p align="center">
-  Full-stack developer in Jakarta. I build ERP systems, online stores and AI tools for real businesses, and I make sure they keep running after launch.
-</p>
-
 <div align="center">
   <img src="wrapped/cards/stats.svg" width="100%" alt="GitHub stats this year: contributions, streak, best month, best day, stars, top languages and coding personality" />
   <br /><br />
